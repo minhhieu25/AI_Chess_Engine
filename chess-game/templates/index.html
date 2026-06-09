@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cờ Tướng</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ĐÁNH CỜ TƯỚNG</h1>
+            <p class="subtitle">Đánh cờ tướng với máy</p>
+        </header>
+
+        <!-- Modal chọn chế độ -->
+        <div class="modal" id="mode-modal">
+            <div class="modal-content">
+                <h2>Chọn màu máy tính</h2>
+                <div class="mode-buttons">
+                    <button class="btn btn-large" onclick="startGame('BLACK')">Chơi với máy (Quân Đen)</button>
+                    <button class="btn btn-large" onclick="startGame('RED')">Chơi với máy (Quân Đỏ)</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-wrapper">
+            <!-- Bàn cờ -->
+            <div class="board-container">
+                <div class="board" id="board">
+                    <!-- Các ô cờ sẽ được tạo bằng JavaScript -->
+                </div>
+            </div>
+
+            <!-- Panel thông tin -->
+            <div class="info-panel">
+                <div class="player-info">
+                    <div class="current-player">
+                        <span class="player-label">Lượt chơi:</span>
+                        <span class="player-name" id="current-player">Quân Đỏ</span>
+                    </div>
+                    <div id="check-alert" class="check-alert" style="display:none;">
+                        <p><strong>♔ Chiếu tướng!</strong></p>
+                    </div>
+                </div>
+
+                <div class="game-controls">
+                    <button class="btn btn-primary" onclick="newGame()">Game Mới</button>
+                    <button class="btn btn-secondary" onclick="resetGame()">Làm Lại</button>
+                    <button class="btn btn-warning" onclick="changeMode()">Chọn lại màu máy tính</button>
+                </div>
+
+                <div id="ai-status" class="ai-status" style="display: none;">
+                    <p>Máy tính đang suy nghĩ...</p>
+                </div>
+
+                <div id="game-over" class="game-over" style="display: none;">
+                    <p id="game-over-message"></p>
+                </div>
+
+                <div class="move-history">
+                    <h3>Lịch sử nước đi</h3>
+                    <ul id="move-list">
+                        <li class="empty">Chưa có nước đi</li>
+                    </ul>
+                </div>
+
+                <!-- Legend removed as requested -->
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
